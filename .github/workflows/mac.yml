@@ -1,0 +1,25 @@
+name: DMG per Mac
+on: workflow_dispatch
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: macos-latest
+            arch: AppleSilicon
+          - runner: macos-15-intel
+            arch: Intel
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: bash mac/build.sh ${{ matrix.arch }}
+      - run: bash mac/test.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: AirShare-${{ matrix.arch }}
+          path: dist/*.dmg

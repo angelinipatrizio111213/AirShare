@@ -1,0 +1,9 @@
+__pycache__/
+dist/
+dmg/
+build/
+.gradle/
+.kotlin/
+local.properties
+_*/
+*.log
